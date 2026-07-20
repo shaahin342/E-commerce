@@ -12,15 +12,35 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 
 from pathlib import Path
 import sentry_sdk
+import logging
+
+
 
 sentry_sdk.init(
-    dsn="http://53991a96debb4b3cd49703ff87055dcc@192.168.10.141:9000/3",
+    dsn="http://f00b7fcb87f261658d67ce7ce275836b@10.115.69.12:9000/4",
+    # Add data like request headers and IP for users,
+    # see https://docs.sentry.io/platforms/python/data-management/data-collected/ for more info
     send_default_pii=True,
+    # Enable sending logs to Sentry
     enable_logs=True,
+    # Set traces_sample_rate to 1.0 to capture 100%
+    # of transactions for tracing.
     traces_sample_rate=1.0,
+    # Set profile_session_sample_rate to 1.0 to profile 100%
+    # of profile sessions.
     profile_session_sample_rate=1.0,
+    # Set profile_lifecycle to "trace" to automatically
+    # run the profiler on when there is an active transaction
     profile_lifecycle="trace",
 )
+
+# Your existing logging setup
+logger = logging.getLogger(__name__)
+
+# These logs will be automatically sent to Sentry
+logger.info('This will be sent to Sentry')
+logger.warning('User login failed')
+logger.error('Something went wrong')
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -36,7 +56,7 @@ SECRET_KEY = 'django-insecure-^2ucmzi124afnxaq)6bn&6-=^ofx(5(%12y4zapmn4mbi#y(^o
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['10.115.69.12:8000']
 
 
 # Application definition
